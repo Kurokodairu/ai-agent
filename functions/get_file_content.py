@@ -1,8 +1,6 @@
 from os import path
 
-MAX_CHARS = 10000
-
-def get_file_content(working_directory, file_path):
+def get_file_content(working_directory, file_path, *, max_chars):
     abs_work = path.abspath(working_directory)
     abs_file_path = path.abspath(path.join(working_directory, file_path))
     if path.commonpath([abs_file_path, abs_work]) != abs_work:
@@ -11,7 +9,7 @@ def get_file_content(working_directory, file_path):
         return f'Error: "{file_path}" is not a file'
     try:
         with open(abs_file_path, 'r') as f:
-            return f.read(MAX_CHARS)
+            return f.read(max_chars)
     except Exception as e:
         return f'Error: Unable to read file: {e}'
 
